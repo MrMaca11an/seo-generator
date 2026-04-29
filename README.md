@@ -69,35 +69,3 @@ npm run format
 ## Лицензия
 
 MIT.
-
-## Публикация на GitHub (открытый репозиторий)
-
-CLI `gh` на машине может быть не установлен — тогда через веб-интерфейс:
-
-1. GitHub → **New repository** → имя, например `seo-description-generator` → **Public** → без README (он уже есть локально).
-2. Локально:
-
-```bash
-cd seo-generator
-git remote add origin git@github.com:<YOUR_USER>/<REPO>.git
-git push -u origin main
-```
-
-HTTPS:
-
-```bash
-git remote add origin https://github.com/<YOUR_USER>/<REPO>.git
-git push -u origin main
-```
-
-Репозиторий уже содержит историю с первым коммитом на ветке `main`.
-
-Быстрый push с PAT только в текущей сессии PowerShell (не сохраняйте токен в файлах):
-
-```powershell
-cd C:\AI_Crypto_Project\seo-generator
-$env:GH_TOKEN = '<новый PAT с правами repo>'
-.\scripts\publish-github.ps1
-```
-
-Для **GitHub MCP в Cursor**: после отзыва старого токена создайте новый PAT и задайте **переменную пользователя Windows** `GITHUB_PERSONAL_ACCESS_TOKEN` (или перед запуском Cursor в PowerShell: `$env:GITHUB_PERSONAL_ACCESS_TOKEN='...'`), затем **перезапустите Cursor**. В `mcp.json` секретов быть не должно — Docker пробрасывает переменную с хоста (`docker run ... -e GITHUB_PERSONAL_ACCESS_TOKEN`).
