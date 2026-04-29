@@ -91,3 +91,13 @@ git push -u origin main
 ```
 
 Репозиторий уже содержит историю с первым коммитом на ветке `main`.
+
+Быстрый push с PAT только в текущей сессии PowerShell (не сохраняйте токен в файлах):
+
+```powershell
+cd C:\AI_Crypto_Project\seo-generator
+$env:GH_TOKEN = '<новый PAT с правами repo>'
+.\scripts\publish-github.ps1
+```
+
+Для **GitHub MCP в Cursor**: после отзыва старого токена создайте новый PAT и задайте **переменную пользователя Windows** `GITHUB_PERSONAL_ACCESS_TOKEN` (или перед запуском Cursor в PowerShell: `$env:GITHUB_PERSONAL_ACCESS_TOKEN='...'`), затем **перезапустите Cursor**. В `mcp.json` секретов быть не должно — Docker пробрасывает переменную с хоста (`docker run ... -e GITHUB_PERSONAL_ACCESS_TOKEN`).
