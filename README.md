@@ -69,3 +69,25 @@ npm run format
 ## Лицензия
 
 MIT.
+
+## Публикация на GitHub (открытый репозиторий)
+
+CLI `gh` на машине может быть не установлен — тогда через веб-интерфейс:
+
+1. GitHub → **New repository** → имя, например `seo-description-generator` → **Public** → без README (он уже есть локально).
+2. Локально:
+
+```bash
+cd seo-generator
+git remote add origin git@github.com:<YOUR_USER>/<REPO>.git
+git push -u origin main
+```
+
+HTTPS:
+
+```bash
+git remote add origin https://github.com/<YOUR_USER>/<REPO>.git
+git push -u origin main
+```
+
+Репозиторий уже содержит историю с первым коммитом на ветке `main`.
